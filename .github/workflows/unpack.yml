@@ -1,0 +1,25 @@
+name: unpack-site
+on:
+  push:
+    paths:
+      - 'site.zip'
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack and publish
+        run: |
+          mkdir -p _unpack
+          unzip -q site.zip -d _unpack
+          cp -r _unpack/. .
+          rm -rf _unpack site.zip
+      - name: Commit files
+        run: |
+          git config user.name "alshafq-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish site from site.zip" || echo "nothing to change"
+          git push
