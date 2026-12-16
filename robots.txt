@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://newtech202643562.github.io/alshafq-tours-2027/sitemap.xml
