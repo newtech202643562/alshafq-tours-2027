@@ -2,7 +2,8 @@ name: unpack-site
 on:
   push:
     paths:
-      - 'site.zip'
+      - 'alshafq-site.zip'
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -13,13 +14,13 @@ jobs:
       - name: Unpack and publish
         run: |
           mkdir -p _unpack
-          unzip -q site.zip -d _unpack
+          unzip -q alshafq-site.zip -d _unpack
           cp -r _unpack/. .
-          rm -rf _unpack site.zip
+          rm -rf _unpack alshafq-site.zip
       - name: Commit files
         run: |
           git config user.name "alshafq-bot"
           git config user.email "actions@users.noreply.github.com"
           git add -A
-          git commit -m "Publish site from site.zip" || echo "nothing to change"
+          git commit -m "Publish site from alshafq-site.zip" || echo "nothing to change"
           git push
