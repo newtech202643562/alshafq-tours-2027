@@ -17,18 +17,57 @@
     window.addEventListener('scroll', onScroll, { passive: true });
   }
 
-  /* ---------- mobile menu ---------- */
-  var burger = $('.burger');
-  if (burger) {
-    burger.addEventListener('click', function () {
-      var open = document.body.classList.toggle('menu-open');
-      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  /* ---------- drawer (mobile menu) ---------- */
+  var drawer = $('#drawer');
+  var opener = $('[data-drawer-open]');
+  if (drawer && opener) {
+    var panel = drawer.querySelector('.drawer__panel');
+    var lastFocus = null;
+    var focusables = function () {
+      return Array.prototype.slice.call(panel.querySelectorAll('a[href], button:not([disabled])'));
+    };
+    var openDrawer = function () {
+      lastFocus = document.activeElement;
+      drawer.hidden = false;
+      requestAnimationFrame(function () { drawer.classList.add('is-open'); });
+      document.body.classList.add('drawer-open');
+      opener.setAttribute('aria-expanded', 'true');
+      drawer.setAttribute('aria-hidden', 'false');
+      try { history.pushState({ drawer: true }, ''); } catch (e) {}
+      var f = focusables();
+      if (f.length) f[0].focus();
+    };
+    var closeDrawer = function () {
+      drawer.classList.remove('is-open');
+      document.body.classList.remove('drawer-open');
+      opener.setAttribute('aria-expanded', 'false');
+      drawer.setAttribute('aria-hidden', 'true');
+      window.setTimeout(function () { if (!drawer.classList.contains('is-open')) drawer.hidden = true; }, 320);
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    };
+    opener.addEventListener('click', openDrawer);
+    $$('[data-drawer-close]', drawer).forEach(function (b) { b.addEventListener('click', closeDrawer); });
+    drawer.addEventListener('click', function (e) { if (e.target === drawer) closeDrawer(); });
+    $$('a', drawer).forEach(function (a) { a.addEventListener('click', closeDrawer); });
+    document.addEventListener('keydown', function (e) {
+      if (drawer.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); closeDrawer(); return; }
+      if (e.key === 'Tab') {
+        var f = focusables();
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
     });
-    $$('.mobile-sheet a').forEach(function (a) {
-      a.addEventListener('click', function () {
-        document.body.classList.remove('menu-open');
-        burger.setAttribute('aria-expanded', 'false');
-      });
+    window.addEventListener('popstate', function () { if (!drawer.hidden) closeDrawer(); });
+  }
+
+  /* ---------- hide bottom bar when the keyboard is open ---------- */
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', function () {
+      var gap = window.innerHeight - window.visualViewport.height;
+      document.body.classList.toggle('kb-open', gap > 140);
     });
   }
 
