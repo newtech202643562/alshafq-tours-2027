@@ -931,3 +931,9 @@ p:last-child{margin-bottom:0}
   .cb-side>h2::before{display:none}
   .rating-badge{align-self:flex-start}
 }
+
+/* العنوان الرئيسي يأخذ عرض عموده بدل 36ch */
+.hero__copy{max-width:none}
+.hero h1{text-wrap:balance}
+.hero__sub{max-width:44ch}
+@media (max-width:900px){.hero__sub{max-width:56ch}}
