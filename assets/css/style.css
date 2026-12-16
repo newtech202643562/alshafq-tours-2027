@@ -691,3 +691,243 @@ body.kb-open .tabbar{display:none}
 .drawer__nav a[aria-current="page"]{background:#F4EAF5;color:var(--brand);font-weight:700;box-shadow:inset 0 0 0 1px rgba(144,32,136,.14)}
 .drawer__nav a[aria-current="page"] svg{opacity:1}
 .nav a[aria-current="page"]{color:var(--brand);font-weight:600}
+
+/* ==========================================================================
+   تمريرة الحرفة: مقياس طباعي واحد، شبكة 8px، مكوّنات موحّدة
+   ========================================================================== */
+:root{
+  --s-1:8px; --s-2:12px; --s-3:16px; --s-4:24px; --s-5:32px; --s-6:40px; --s-7:48px; --s-8:64px; --s-9:80px; --s-10:96px;
+  --wrap:1160px; --gut:24px;
+  --r-card:18px; --r-field:12px;
+  --shadow-card:0 1px 2px rgba(30,26,34,.04), 0 14px 34px -26px rgba(30,26,34,.32);
+  --shadow-card-hover:0 2px 6px rgba(30,26,34,.06), 0 26px 52px -30px rgba(30,26,34,.38);
+  --hairline:1px solid rgba(30,26,34,.075);
+  --fs-display:clamp(2.05rem,4.1vw,3.3rem);
+  --fs-h1:clamp(1.8rem,3.3vw,2.6rem);
+  --fs-h2:clamp(1.4rem,2.35vw,2rem);
+  --fs-h3:clamp(1.02rem,1.35vw,1.16rem);
+  --fs-body:1.0625rem; --fs-sm:.9375rem; --fs-xs:.8125rem;
+}
+.wrap{width:min(var(--wrap),100% - (var(--gut) * 2))}
+body{font-size:var(--fs-body);line-height:1.7}
+h1,h2,h3,h4{line-height:1.22;letter-spacing:0;text-wrap:balance;margin:0}
+h1{font-size:var(--fs-h1)}
+h2{font-size:var(--fs-h2);line-height:1.25}
+h3{font-size:var(--fs-h3);font-weight:600;line-height:1.45}
+p{margin:0 0 var(--s-3)}
+p:last-child{margin-bottom:0}
+.section{padding-block:clamp(52px,6.6vw,var(--s-10))}
+.section--tight{padding-block:clamp(34px,4.2vw,var(--s-8))}
+.eyebrow{font-size:var(--fs-xs);font-weight:600;letter-spacing:0;color:var(--brand);margin:0 0 var(--s-2);gap:10px}
+.eyebrow::before{width:20px;height:1px;opacity:.55}
+.section-head{margin-bottom:var(--s-6);max-width:62ch}
+.section-head p{font-size:var(--fs-sm);line-height:1.75;margin-top:var(--s-2);color:var(--muted)}
+.lead{font-size:1.06rem;line-height:1.8}
+.grid{gap:var(--s-4)}
+
+.btn{height:48px;padding:0 var(--s-4);font-size:var(--fs-sm);font-weight:600;border-radius:999px;gap:8px}
+.btn--sm{height:40px;padding:0 18px;font-size:var(--fs-xs)}
+.btn svg{width:17px;height:17px}
+.btn--primary{box-shadow:0 10px 24px -18px rgba(96,0,160,.9)}
+.btn--ghost{background:#fff;border-color:rgba(30,26,34,.12)}
+.link-arrow{font-size:var(--fs-sm);font-weight:600}
+
+.tour-card,.offer-card,.feature,.review,.inc-box,.booking-panel,.panel,.day,.trust,.dest{
+  background:#fff;border:var(--hairline);border-radius:var(--r-card);box-shadow:var(--shadow-card)
+}
+.feature,.review,.inc-box,.trust,.day,.panel{box-shadow:none}
+.tour-card:hover,.offer-card:hover,.dest:hover{transform:translateY(-4px);box-shadow:var(--shadow-card-hover);border-color:rgba(144,32,136,.18)}
+.tour-card__body{padding:var(--s-3) var(--s-3) var(--s-4);gap:var(--s-1)}
+.tour-card h3{font-size:1rem;line-height:1.5;font-weight:600}
+.tour-card__loc{font-size:var(--fs-xs)}
+.price b{font-size:1.14rem;letter-spacing:-.01em}
+.price small{font-size:.7rem}
+.feature{padding:var(--s-4)}
+.feature h3{font-size:1rem}
+.feature p{font-size:var(--fs-sm);line-height:1.7}
+.review{padding:var(--s-4)}
+.review p{font-size:var(--fs-sm);line-height:1.8}
+
+.field{gap:var(--s-1)}
+.field label{font-size:var(--fs-xs);font-weight:600;color:var(--ink-3)}
+.field select,.field input,.field textarea{
+  height:50px;padding:0 14px;border-radius:var(--r-field);border:1px solid rgba(30,26,34,.13);
+  background:#fff;font-size:var(--fs-sm)
+}
+.field textarea{height:auto;padding:12px 14px;line-height:1.7}
+.field select:focus,.field input:focus,.field textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(144,32,136,.12);background:#fff}
+
+.chip{height:38px;padding:0 16px;font-size:var(--fs-xs);font-weight:600;border:1px solid rgba(30,26,34,.12);border-radius:999px;display:inline-flex;align-items:center}
+.tour-card__badge,.tag,.dur,.spec{font-size:var(--fs-xs);font-weight:600;border-radius:999px;padding:6px 12px;line-height:1.4}
+.spec svg,.dur svg{width:14px;height:14px}
+
+.hero__in{grid-template-columns:1.04fr .96fr;gap:clamp(28px,4vw,72px);padding-block:clamp(40px,5.4vw,84px) clamp(64px,7vw,116px)}
+.hero h1{font-size:var(--fs-display);line-height:1.16;margin:0}
+.hero__sub{font-size:1.04rem;line-height:1.75;margin-top:var(--s-3);max-width:46ch}
+.hero__actions{margin-top:var(--s-5);gap:var(--s-2)}
+.hero__media{border-radius:24px;border:0;box-shadow:0 44px 90px -54px rgba(30,26,34,.55)}
+.hero__chip{padding:10px 16px;font-size:var(--fs-xs)}
+
+.trust-strip{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-5);
+  margin-top:var(--s-5);padding-top:var(--s-3);border-top:var(--hairline);
+  font-size:var(--fs-xs);color:var(--muted)}
+.trust-strip span{display:inline-flex;align-items:center;gap:8px}
+.trust-strip svg{width:15px;height:15px;color:var(--brand);opacity:.9}
+
+.nav a{font-size:var(--fs-sm);padding:8px 12px}
+.header__in{gap:var(--s-3)}
+
+.footer{padding-block:clamp(44px,5vw,68px) var(--s-4)}
+.footer__grid{grid-template-columns:1.5fr .85fr 1fr 1.05fr;gap:clamp(24px,3vw,56px)}
+.footer h4{font-size:var(--fs-xs);font-weight:700;color:var(--ink);margin-bottom:var(--s-3);letter-spacing:0}
+.footer li{margin-bottom:9px}
+.footer a{font-size:var(--fs-sm)}
+.footer__bottom{margin-top:var(--s-7);padding-top:var(--s-4);border-top:var(--hairline);font-size:var(--fs-xs);gap:var(--s-3)}
+.footer .contact-line{font-size:var(--fs-sm);margin-bottom:10px}
+.socials{margin-top:var(--s-3)}
+
+.feature__ico + h3{margin-top:var(--s-2)}
+.band{padding:clamp(28px,3.6vw,52px);gap:var(--s-5)}
+.band h2{font-size:var(--fs-h2)}
+.band p{font-size:var(--fs-sm);line-height:1.7;margin-top:var(--s-2)}
+
+.pagehead{padding-block:clamp(28px,3.4vw,48px) clamp(16px,2vw,24px)}
+.pagehead h1{font-size:var(--fs-h1)}
+.pagehead p{font-size:var(--fs-sm);margin-top:var(--s-2);max-width:62ch}
+.crumbs{font-size:var(--fs-xs);margin-bottom:var(--s-3)}
+
+/* ==========================================================================
+   تمريرة الحرفة 2: مكوّنات موحّدة + إصلاحات الجوال
+   ========================================================================== */
+.hero{overflow:hidden}
+.hero__chip--price b{font-size:1rem;font-weight:700}
+.trust-strip{color:var(--ink-3);font-weight:500}
+.trust-strip span{white-space:nowrap}
+.section-head--row .link-arrow{align-self:flex-end;padding-bottom:2px}
+
+/* وجهات: صورة أولًا */
+.dest-strip{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.dest{padding:0;gap:0;align-items:stretch;text-align:right;overflow:hidden;border-radius:16px}
+.dest img{width:100%;height:auto;aspect-ratio:4/3;border-radius:0;box-shadow:none;object-fit:cover;transition:transform .55s var(--ease)}
+.dest:hover img{transform:scale(1.045)}
+.dest span{font-size:.95rem;font-weight:600;line-height:1.4;padding:10px 13px 0}
+.dest small{font-size:.75rem;color:var(--muted);padding:1px 13px 12px}
+
+/* عروض: نص يمين + صورة يسار */
+.offer-card{grid-template-columns:minmax(0,1fr) minmax(0,250px);gap:0;padding:0;align-items:stretch;overflow:hidden;border-radius:20px}
+.offer-card__body{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:24px 26px;text-align:right}
+.offer-card__body .tag{margin-bottom:2px}
+.offer-card h3{font-size:1.14rem;line-height:1.45;margin:0}
+.offer-card h3 a{color:inherit}
+.offer-card__price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.offer-card__price b{font-family:var(--font-disp);font-size:1.5rem;line-height:1.1;color:var(--ink);font-weight:700}
+.offer-card__price b span{font-size:.8rem;font-weight:500;color:var(--muted)}
+.offer-card__price small{font-size:var(--fs-xs);color:var(--muted)}
+.offer-card__list{align-self:stretch;display:grid;gap:5px;font-size:.88rem;line-height:1.65;color:var(--ink-3);margin:2px 0 0}
+.offer-card__list li{position:relative;padding-inline-start:14px}
+.offer-card__list li::before{content:"";position:absolute;inset-inline-start:0;top:.66em;width:5px;height:5px;border-radius:50%;background:rgba(144,32,136,.35)}
+.offer-card__flag{font-size:var(--fs-xs);color:var(--muted);margin:0}
+.offer-card .link-arrow{margin-top:auto;padding-top:8px}
+.offer-card__media{display:block;position:relative;overflow:hidden;background:var(--paper-3)}
+.offer-card__media img{width:100%;height:100%;object-fit:cover;border-radius:0;transition:transform .55s var(--ease)}
+.offer-card:hover .offer-card__media img{transform:scale(1.035)}
+
+/* بطاقات الميزات */
+.feature{padding:22px;gap:0}
+.feature__ico{width:40px;height:40px;border-radius:12px;margin-bottom:14px}
+.feature__ico svg{width:20px;height:20px}
+.feature h3{margin-bottom:6px}
+.feature p{font-size:var(--fs-sm);line-height:1.7}
+
+/* التقييمات */
+.review__stars{color:#E8A33C}
+.review__stars svg{fill:currentColor;stroke:none}
+.review footer{display:flex;flex-direction:row;justify-content:flex-start;align-items:center;gap:8px}
+.review footer .avatar{width:30px;height:30px;font-size:.78rem;flex:none}
+
+/* صفحة الباقة: العنوان أولًا ثم المعرض */
+.tour-head{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin:4px 0 20px}
+.tour-head__main{min-width:0}
+.tour-head h1{font-size:var(--fs-h1);line-height:1.25;margin:0}
+.tour-head .specs{margin-top:12px}
+.tour-head .share{margin:0;flex:none;padding-top:4px}
+.tour-top{padding-top:0}
+.gallery__main{border-radius:20px;overflow:hidden}
+.gallery__main img{aspect-ratio:16/10;object-fit:cover;width:100%;height:auto}
+.booking-panel__price{align-items:baseline}
+.inc-box--hl ul{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+
+/* بيانات الشركة داخل الفوتر */
+.footer__trust{margin-top:var(--s-6);padding-top:var(--s-4);border-top:var(--hairline)}
+.trust--compact{background:none;border:0;border-radius:0;box-shadow:none;padding:0}
+.trust--compact ul{display:flex;flex-wrap:wrap;gap:10px 12px}
+.trust--compact li{border:0;padding:0;display:inline-flex;align-items:center;gap:7px;font-size:var(--fs-xs);color:var(--muted)}
+.trust--compact li b{font-weight:600}
+.trust .ph{background:rgba(240,144,24,.15);color:#8A4E06;border-radius:999px;padding:3px 10px;font-size:.72rem;font-weight:600}
+
+@media (max-width:1024px){
+  .dest-strip{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .footer__grid{grid-template-columns:1fr 1fr;gap:32px}
+}
+@media (max-width:900px){
+  .hero__in{grid-template-columns:1fr;gap:26px;padding-block:24px 36px}
+  .hero__copy{order:1;max-width:none}
+  .hero__media{order:2;aspect-ratio:4/3;border-radius:18px}
+  .hero h1{font-size:clamp(1.85rem,7.2vw,2.5rem)}
+  .hero__sub{max-width:none;font-size:1rem}
+  .tour-head{flex-direction:column;gap:12px}
+  .tour-head .share{padding-top:0}
+  .offer-card{grid-template-columns:1fr}
+  .offer-card__media{order:-1;aspect-ratio:16/9}
+  .inc-box--hl ul{grid-template-columns:1fr}
+  .section-head--row .link-arrow{align-self:flex-start}
+}
+@media (max-width:640px){
+  .wrap{width:calc(100% - 32px)}
+  .hero__actions{flex-direction:column;align-items:stretch;gap:10px}
+  .hero__actions .btn{width:100%}
+  .hero__chip{font-size:.72rem;padding:8px 12px}
+  .dest-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .footer__grid{grid-template-columns:1fr;gap:26px}
+  .trust--compact ul{flex-direction:column;align-items:flex-start}
+  .trust-strip{gap:6px 18px;margin-top:20px}
+  .trust-strip span{font-size:.75rem}
+  .tour-head h1{font-size:1.55rem}
+  .offer-card__body{padding:18px}
+}
+
+/* ==========================================================================
+   تمريرة الحرفة 3: تفاصيل
+   ========================================================================== */
+.rating-badge{display:inline-flex;align-items:center;gap:8px;align-self:flex-end;flex:none;
+  padding:9px 15px;background:#fff;border:var(--hairline);border-radius:999px;
+  font-size:var(--fs-xs);color:var(--muted);box-shadow:var(--shadow-card)}
+.rating-badge__stars{display:inline-flex;gap:1px;color:#E8A33C}
+.rating-badge__stars svg{width:13px;height:13px;fill:currentColor;stroke:none}
+.rating-badge b{color:var(--ink);font-weight:600}
+
+.booking-panel__price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.booking-panel__price small{order:1;font-size:var(--fs-xs);color:var(--muted);padding:0}
+.booking-panel__price b{order:2;font-size:1.95rem;line-height:1.05;letter-spacing:-.01em}
+.booking-panel__price b span{font-size:.82rem;font-weight:500;color:var(--muted)}
+.booking-panel__price em{order:3;font-style:normal;font-size:var(--fs-xs);color:var(--muted)}
+.offer-card__price em{font-style:normal;font-size:var(--fs-xs);color:var(--muted)}
+.offer-card__price small{order:1}.offer-card__price b{order:2}.offer-card__price em{order:3}
+
+.cb-side{display:grid;grid-template-columns:minmax(0,236px) minmax(0,1fr);gap:clamp(20px,3.4vw,56px);align-items:start}
+.cb-side>h2{margin:0;font-size:1.22rem;line-height:1.4}
+.cb-side>h2::before{content:"";display:block;width:26px;height:2px;border-radius:2px;background:var(--brand);opacity:.5;margin-bottom:12px}
+.cb-side>.prose,.cb-side>p{max-width:none}
+
+.inc-box li{border-bottom:0;padding:7px 0;font-size:var(--fs-sm);line-height:1.65}
+.inc-box ul{display:grid;gap:0}
+.inc-box--hl li{padding:8px 0}
+.inc-box h3{font-size:var(--fs-sm);margin-bottom:6px}
+.day summary{padding:12px 0;font-size:var(--fs-sm)}
+
+@media (max-width:900px){
+  .cb-side{grid-template-columns:1fr;gap:10px}
+  .cb-side>h2{font-size:1.1rem}
+  .cb-side>h2::before{display:none}
+  .rating-badge{align-self:flex-start}
+}
