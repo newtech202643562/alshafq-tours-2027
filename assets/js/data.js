@@ -32,6 +32,7 @@
       reference: newRef(),
       tour_title: p.tour_title, tour_slug: p.tour_slug,
       travel_month: p.travel_month, party_adults: p.party_adults, party_children: p.party_children,
+      party_infants: p.party_infants, travel_date: p.travel_date,
       contact_name: p.contact_name, contact_phone: p.contact_phone, contact_email: p.contact_email,
       contact_method: p.contact_method, notes: p.notes,
       status: 'new', created_at: new Date().toISOString()
@@ -47,6 +48,8 @@
       travel_month: p.travel_month || null,
       party_adults: parseInt(p.party_adults, 10) || 1,
       party_children: parseInt(p.party_children, 10) || 0,
+      party_infants: parseInt(p.party_infants, 10) || 0,
+      travel_date: p.travel_date || null,
       contact_name: p.contact_name,
       contact_phone: p.contact_phone,
       contact_email: p.contact_email || null,

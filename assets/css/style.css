@@ -509,3 +509,23 @@ body.menu-open .mobile-sheet{transform:none;opacity:1;pointer-events:auto}
 .acc-head{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
 .acc-ref{font-family:var(--font-disp);font-size:.95rem;letter-spacing:.04em;color:var(--brand)}
 .acc-status{font-size:.76rem;font-weight:600;color:#8A4E06;background:rgba(240,144,24,.14);padding:4px 12px;border-radius:var(--r-pill)}
+
+/* ============ trust / phone / consent ============ */
+.trust{background:#fff;border:1px solid var(--line-s);border-radius:var(--r-lg);padding:clamp(18px,2.4vw,26px);box-shadow:var(--sh-1)}
+.trust h2{font-size:1.05rem;font-family:var(--font-body);font-weight:600;margin-bottom:14px}
+.trust ul{display:grid;gap:0}
+.trust li{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line-s);font-size:.9rem;color:var(--ink-3)}
+.trust li:last-child{border-bottom:0}
+.trust .ph{color:#8A4E06;background:rgba(240,144,24,.14);padding:3px 12px;border-radius:var(--r-pill);font-size:.78rem;font-weight:600}
+.trust__note{font-size:.8rem;color:var(--muted);margin:14px 0 0;line-height:1.8}
+.trust--compact{background:none;border:0;box-shadow:none;padding:0}
+.trust--compact li{border-bottom:0;padding:3px 0;font-size:.78rem;color:rgba(255,255,255,.55);justify-content:flex-start;gap:8px}
+.trust--compact .ph{background:rgba(255,255,255,.1);color:rgba(255,255,255,.6);font-size:.72rem}
+.phone-row{display:flex;align-items:stretch;gap:0;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;background:var(--paper)}
+.phone-row .cc{display:flex;align-items:center;padding:0 14px;background:var(--paper-2);font-size:.9rem;color:var(--ink-3);border-inline-end:1px solid var(--line)}
+.phone-row input{border:0;border-radius:0;background:transparent;flex:1}
+.phone-row input:focus{box-shadow:none;background:#fff}
+.field.is-invalid .phone-row{border-color:var(--err)}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:.88rem;color:var(--ink-3);line-height:1.75;cursor:pointer}
+.check input{width:18px;height:18px;margin-top:4px;accent-color:var(--brand);flex:none}
+.check a{color:var(--brand);text-decoration:underline}

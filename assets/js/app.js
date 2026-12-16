@@ -204,6 +204,9 @@
     var monthSelB = $('[name=month]', flow);
     var adults = $('[name=adults]', flow);
     var kids = $('[name=children]', flow);
+    var infants = $('[name=infants]', flow);
+    var dateIn = $('[name=travel_date]', flow);
+    var consent = $('[name=consent]', flow);
     var nameIn = $('[name=name]', flow);
     var phoneIn = $('[name=phone]', flow);
     var emailIn = $('[name=email]', flow);
@@ -262,6 +265,7 @@
       if (!validName(nameIn.value)) { setErr(nameIn, 'اكتب الاسم الكامل (٣ أحرف على الأقل).'); ok = false; } else setErr(nameIn, '');
       if (!validPhone(phoneIn.value)) { setErr(phoneIn, 'أدخل رقم جوال سعودي صحيح مثل 0555229565 أو 966555229565.'); ok = false; } else setErr(phoneIn, '');
       if (!validMail(emailIn.value)) { setErr(emailIn, 'تحقق من صيغة البريد الإلكتروني.'); ok = false; } else setErr(emailIn, '');
+      if (consent && !consent.checked) { setErr(consent, 'يلزم الموافقة على سياسة الخصوصية للمتابعة.'); ok = false; } else if (consent) setErr(consent, '');
       if (notesIn.value.length > 500) { setErr(notesIn, 'الملاحظات أطول من ٥٠٠ حرف.'); ok = false; } else setErr(notesIn, '');
       return ok;
     };
@@ -278,7 +282,8 @@
         'مرحبًا الشفق للسياحة والتنظيم، أرغب في طلب عرض سعر:',
         '• الباقة: ' + (pkg ? pkg.text : 'غير محددة'),
         '• الشهر المفضل للسفر: ' + (monthSelB && monthSelB.value ? monthSelB.value : 'غير محدد'),
-        '• عدد المسافرين: ' + (adults ? adults.value : '2') + ' بالغ' + (kids && kids.value !== '0' ? ' + ' + kids.value + ' أطفال' : ''),
+        '• عدد المسافرين: ' + (adults ? adults.value : '2') + ' بالغ' + (kids && kids.value !== '0' ? ' + ' + kids.value + ' أطفال' : '') + (infants && infants.value !== '0' ? ' + ' + infants.value + ' رضّع' : ''),
+        '• تاريخ السفر: ' + ((dateIn && dateIn.value) ? dateIn.value : 'مرن'),
         '• الاسم: ' + nameIn.value.trim(),
         '• الجوال: ' + phoneIn.value.trim(),
         '• التواصل المفضل: ' + contactLabel()
@@ -299,7 +304,8 @@
       var rows = [
         ['الباقة', pkg ? pkg.text : '—'],
         ['الشهر المفضل', monthSelB && monthSelB.value ? monthSelB.value : 'غير محدد'],
-        ['المسافرون', (adults ? adults.value : '2') + ' بالغ' + (kids && kids.value !== '0' ? ' + ' + kids.value + ' أطفال' : '')],
+        ['المسافرون', (adults ? adults.value : '2') + ' بالغ' + (kids && kids.value !== '0' ? ' + ' + kids.value + ' أطفال' : '') + (infants && infants.value !== '0' ? ' + ' + infants.value + ' رضّع' : '')],
+        ['تاريخ السفر', (dateIn && dateIn.value) ? dateIn.value : 'مرن — حسب الشهر المفضل'],
         ['الاسم', nameIn.value.trim() || '—'],
         ['الجوال', phoneIn.value.trim() || '—'],
         ['التواصل', contactLabel()]
@@ -344,11 +350,14 @@
         travel_month: monthSelB ? monthSelB.value : '',
         party_adults: adults ? adults.value : '2',
         party_children: kids ? kids.value : '0',
+        party_infants: infants ? infants.value : '0',
+        travel_date: (dateIn && dateIn.value) ? dateIn.value : null,
         contact_name: nameIn.value.trim(),
         contact_phone: phoneIn.value.trim(),
         contact_email: emailIn.value.trim(),
         contact_method: (flow.querySelector('[name=contact]:checked') || {}).value || 'whatsapp',
-        notes: notesIn.value.trim().slice(0, 500)
+        notes: notesIn.value.trim().slice(0, 500),
+        consent: true
       };
     };
 

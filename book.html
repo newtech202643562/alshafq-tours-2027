@@ -69,7 +69,7 @@
         <div class="form-grid">
           <div class="field field--full">
             <label for="b-package">الباقة</label>
-            <select id="b-package" name="package"><option value="custom">برنامج خاص — حسب طلبي</option><option value="georgia-tbilisi-batumi-8-days">باكدج جورجيا – تبليسي وباتومي — 6,990 ريال</option><option value="north-turkey-7-days">باكدج الشمال التركي المتكامل — 5,490 ريال</option><option value="krakow-poland-6-days">باكدج كراكوف – بولندا — 5,990 ريال</option><option value="sarajevo-bosnia-7-days">باكدج سراييفو – البوسنة والهرسك — 7,290 ريال</option><option value="phuket-thailand-7-days">باكدج بوكيت – تايلاند — 6,990 ريال</option><option value="trabzon-6-days">باكدج طرابزون — 4,290 ريال</option><option value="istanbul-6-days">باكدج إسطنبول — 5,490 ريال</option><option value="baku-azerbaijan-7-days">باكدج أذربيجان – باكو — 4,990 ريال</option><option value="bali-indonesia-7-days">باكدج بالي – إندونيسيا — 7,990 ريال</option><option value="london-england-5-days">باكدج لندن – إنجلترا — 7,990 ريال</option><option value="yerevan-armenia-7-days">باكدج يريفان – أرمينيا — 4,990 ريال</option><option value="malaysia-8-days">باكدج ماليزيا الساحر – ٨ أيام — 3,400 ريال</option><option value="malaysia-premium-10-nights">بكدج ماليزيا المميز – ١٠ ليالٍ — 5,200 ريال</option><option value="maldives-dual-villa-4-nights">سحر المالديف – تجربة الفيلات المزدوجة — 5,900 ريال</option><option value="maldives-paradise-island-3-days">المالديف – فيلا شاطئية في Villa Nautica — 4,500 ريال</option><option value="mauritius-8-days">بكدج جزيرة موريشيوس – ٨ أيام / ٧ ليالٍ — 6,200 ريال</option><option value="prague-budapest-5-days">باكدج براغ وبودابست — 5,490 ريال</option></select>
+            <select id="b-package" name="package"><option value="custom">برنامج خاص — حسب طلبي</option><option value="georgia-tbilisi-batumi-8-days">باكدج جورجيا – تبليسي وباتومي — 6,990 ر.س</option><option value="north-turkey-7-days">باكدج الشمال التركي المتكامل — 5,490 ر.س</option><option value="krakow-poland-6-days">باكدج كراكوف – بولندا — 5,990 ر.س</option><option value="sarajevo-bosnia-7-days">باكدج سراييفو – البوسنة والهرسك — 7,290 ر.س</option><option value="phuket-thailand-7-days">باكدج بوكيت – تايلاند — 6,990 ر.س</option><option value="trabzon-6-days">باكدج طرابزون — 4,290 ر.س</option><option value="istanbul-6-days">باكدج إسطنبول — 5,490 ر.س</option><option value="baku-azerbaijan-7-days">باكدج أذربيجان – باكو — 4,990 ر.س</option><option value="bali-indonesia-7-days">باكدج بالي – إندونيسيا — 7,990 ر.س</option><option value="london-england-5-days">باكدج لندن – إنجلترا — 7,990 ر.س</option><option value="yerevan-armenia-7-days">باكدج يريفان – أرمينيا — 4,990 ر.س</option><option value="malaysia-8-days">باكدج ماليزيا الساحر – ٨ أيام — 3,400 ر.س</option><option value="malaysia-premium-10-nights">بكدج ماليزيا المميز – ١٠ ليالٍ — 5,200 ر.س</option><option value="maldives-dual-villa-4-nights">سحر المالديف – تجربة الفيلات المزدوجة — 5,900 ر.س</option><option value="maldives-paradise-island-3-days">المالديف – فيلا شاطئية في Villa Nautica — 4,500 ر.س</option><option value="mauritius-8-days">بكدج جزيرة موريشيوس – ٨ أيام / ٧ ليالٍ — 6,200 ر.س</option><option value="prague-budapest-5-days">باكدج براغ وبودابست — 5,490 ر.س</option></select>
           </div>
           <div class="field">
             <label for="b-month">شهر السفر المفضل</label>
@@ -91,6 +91,21 @@
               <button type="button" data-stepper="#b-children" data-dir="1" aria-label="زيادة">+</button>
             </div>
           </div>
+          <div class="field">
+            <label for="b-infants">عدد الرضّع</label>
+            <div class="stepper">
+              <button type="button" data-stepper="#b-infants" data-dir="-1" aria-label="تقليل">−</button>
+              <input id="b-infants" name="infants" type="number" min="0" max="6" value="0" inputmode="numeric">
+              <button type="button" data-stepper="#b-infants" data-dir="1" aria-label="زيادة">+</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="b-date">تاريخ السفر المقترح (اختياري)</label>
+            <input id="b-date" name="travel_date" type="date" min="2027-01-01" max="2028-12-31">
+          </div>
+          <div class="field field--full">
+            <p class="note s7"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v5M12 16v5M4.5 12h5M14.5 12h5M6.7 6.7l3 3M14.3 14.3l3 3M17.3 6.7l-3 3M9.7 14.3l-3 3"/></svg> ماذا يحدث بعد الإرسال: يصلك رقم طلب مرجعي فورًا، ثم يرد فريق الحجز على واتساب بالسعر النهائي والتوافر، ويُثبَّت الحجز بعد موافقتك على عرض السعر المكتوب.</p>
+          </div>
         </div>
         <div class="panel__actions"><button class="btn btn--primary" type="button" data-next>التالي: بياناتك <svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg></button></div>
       </div>
@@ -106,7 +121,10 @@
           </div>
           <div class="field">
             <label for="b-phone">رقم الجوال</label>
-            <input id="b-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="05XXXXXXXX" pattern="^(?:\+?966|0)?5[0-9]8$" dir="ltr">
+            <div class="phone-row">
+              <span class="cc" aria-hidden="true">+966</span>
+              <input id="b-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="5XXXXXXXX" pattern="^(?:\+?966|0)?5[0-9]8$" dir="ltr">
+            </div>
             <span class="field__err" role="alert"></span>
           </div>
           <div class="field">
@@ -121,6 +139,12 @@
               <label class="radio"><input type="radio" name="contact" value="call"><span>اتصال</span></label>
               <label class="radio"><input type="radio" name="contact" value="email"><span>بريد</span></label>
             </div>
+          </div>
+          <div class="field field--full">
+            <label class="check"><input type="checkbox" name="consent" required>
+              <span>أوافق على <a href="privacy.html">سياسة الخصوصية</a> وعلى أن يتواصل معي فريق الشفق بخصوص هذا الطلب.</span>
+            </label>
+            <span class="field__err" role="alert"></span>
           </div>
           <div class="field field--full">
             <label for="b-notes">ملاحظات (اختياري)</label>
@@ -144,7 +168,7 @@
           <button class="btn btn--ghost" type="button" data-copy>نسخ الملخص</button>
           <button class="btn btn--ghost" type="button" data-send-mail>إرسال بالبريد</button>
         </div>
-        <p class="muted s18">بالضغط على «إرسال عبر واتساب» يُفتح واتساب برسالة جاهزة، وتضغط إرسال من عندك. لا يُرسل شيء قبل ذلك.</p>
+        <p class="muted s19">بالضغط على «إرسال عبر واتساب» يُفتح واتساب برسالة جاهزة، وتضغط إرسال من عندك. لا يُرسل شيء قبل ذلك.</p>
       </div>
 
       <div class="panel success" data-success hidden>
@@ -152,11 +176,11 @@
         <h2>جهّزنا طلبك</h2>
         <p>فُتح واتساب برسالة جاهزة فيها تفاصيل رحلتك. اضغط «إرسال» في واتساب ليصل الطلب لفريق الحجز، ويرد عليك بالسعر النهائي والتوافر.</p>
         <p class="ref-line">رقم الطلب المرجعي: <b data-ref>—</b></p>
-        <div class="s19">
+        <div class="s20">
           <a class="btn btn--primary" href="account.html">تابع طلبك في حسابي <svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg></a>
           <a class="btn btn--ghost" href="tours.html">تصفح باقات أخرى</a>
         </div>
-        <p class="muted s18">الطلب محفوظ في متصفح هذا الجهاز لعرضه في «حسابي»، ولا يُرسل تلقائيًا.</p>
+        <p class="muted s19">الطلب محفوظ في متصفح هذا الجهاز لعرضه في «حسابي»، ولا يُرسل تلقائيًا.</p>
       </div>
     </div>
   </div>
@@ -205,6 +229,9 @@
     <div class="footer__bottom">
       <span>© <span data-year>2027</span> الشفق للسياحة والتنظيم — جميع الحقوق محفوظة.</span>
       <span>نموذج تصميم 2027 · الأسعار تبدأ من وتختلف حسب الموسم.</span>
+    </div>
+    <div class="footer__bottom s12">
+      <div class="trust trust--compact"><ul><li><span>رقم ترخيص وزارة السياحة</span><b class="ph">يُعبَّأ من الشركة</b></li><li><span>السجل التجاري</span><b class="ph">يُعبَّأ من الشركة</b></li><li><span>الرقم الضريبي (VAT)</span><b class="ph">يُعبَّأ من الشركة</b></li></ul></div>
     </div>
   </div>
 </footer>
