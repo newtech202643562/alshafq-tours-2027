@@ -71,6 +71,52 @@
     });
   }
 
+  /* ---------- حقل التاريخ: عربي وواضح (يوم/شهر/سنة) ---------- */
+  var AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  $$('[data-date-field]').forEach(function (wrap) {
+    var text = $('[name=travel_date]', wrap);
+    var native = $('input[type=date]', wrap);
+    var btn = $('[data-date-pick]', wrap);
+    if (!text || !native) return;
+    var pretty = function (iso) {
+      var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+      if (!m) return '';
+      return parseInt(m[3], 10) + ' ' + AR_MONTHS[parseInt(m[2], 10) - 1] + ' ' + m[1];
+    };
+    var fromTyped = function (v) {
+      var m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(v || '');
+      if (!m) return '';
+      var d = parseInt(m[1], 10), mo = parseInt(m[2], 10), y = parseInt(m[3], 10);
+      if (d < 1 || d > 31 || mo < 1 || mo > 12) return '';
+      var iso = y + '-' + ('0' + mo).slice(-2) + '-' + ('0' + d).slice(-2);
+      var dt = new Date(iso + 'T00:00:00');
+      if (isNaN(dt) || dt.getMonth() !== mo - 1) return '';
+      return iso;
+    };
+    var setIso = function (iso) {
+      if (iso) { native.value = iso; text.dataset.iso = iso; } else { native.value = ''; delete text.dataset.iso; }
+    };
+    if (btn) btn.addEventListener('click', function () {
+      if (typeof native.showPicker === 'function') { try { native.showPicker(); return; } catch (e) {} }
+      native.focus(); native.click();
+    });
+    native.addEventListener('change', function () {
+      var iso = native.value;
+      setIso(iso);
+      if (iso) text.value = pretty(iso);
+    });
+    text.addEventListener('input', function () {
+      var d = text.value.replace(/[^\d]/g, '').slice(0, 8), out = d;
+      if (d.length > 4) out = d.slice(0, 2) + '/' + d.slice(2, 4) + '/' + d.slice(4);
+      else if (d.length > 2) out = d.slice(0, 2) + '/' + d.slice(2);
+      text.value = out;
+      setIso(fromTyped(out));
+    });
+    text.addEventListener('change', function () {
+      if (text.dataset.iso) text.value = pretty(text.dataset.iso);
+    });
+  });
+
   /* ---------- reveal on scroll (staggered) ---------- */
   var reveals = $$('.reveal');
   if (reveals.length) {
@@ -390,7 +436,7 @@
         party_adults: adults ? adults.value : '2',
         party_children: kids ? kids.value : '0',
         party_infants: infants ? infants.value : '0',
-        travel_date: (dateIn && dateIn.value) ? dateIn.value : null,
+        travel_date: (dateIn && dateIn.dataset.iso) ? dateIn.dataset.iso : null,
         contact_name: nameIn.value.trim(),
         contact_phone: phoneIn.value.trim(),
         contact_email: emailIn.value.trim(),

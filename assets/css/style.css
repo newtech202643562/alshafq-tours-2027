@@ -937,3 +937,14 @@ p:last-child{margin-bottom:0}
 .hero h1{text-wrap:balance}
 .hero__sub{max-width:44ch}
 @media (max-width:900px){.hero__sub{max-width:56ch}}
+
+/* حقل التاريخ: عربي، بلا عنصر نائب إنجليزي */
+.datepick{position:relative;display:flex;align-items:center}
+.datepick input[type=text]{padding-inline-end:52px;text-align:right}
+.datepick__btn{position:absolute;inset-inline-end:5px;top:50%;transform:translateY(-50%);
+  width:40px;height:40px;border:0;border-radius:10px;display:grid;place-items:center;
+  background:rgba(144,32,136,.07);color:var(--brand);cursor:pointer;transition:background .2s}
+.datepick__btn:hover{background:rgba(144,32,136,.13)}
+.datepick__btn svg{width:18px;height:18px}
+.datepick__native{position:absolute;inset-inline-end:8px;bottom:2px;width:1px;height:1px;opacity:0;pointer-events:none;border:0;padding:0}
+.field__hint{font-size:var(--fs-xs);color:var(--muted);line-height:1.5}

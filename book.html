@@ -114,9 +114,14 @@
               <button type="button" data-stepper="#b-infants" data-dir="1" aria-label="زيادة">+</button>
             </div>
           </div>
-          <div class="field">
+          <div class="field" data-date-field>
             <label for="b-date">تاريخ السفر المقترح (اختياري)</label>
-            <input id="b-date" name="travel_date" type="date" min="2027-01-01" max="2028-12-31">
+            <div class="datepick">
+              <input id="b-date" name="travel_date" type="text" inputmode="numeric" autocomplete="off" placeholder="يوم / شهر / سنة" aria-describedby="b-date-hint" maxlength="14">
+              <button class="datepick__btn" type="button" data-date-pick aria-label="اختيار التاريخ من التقويم"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></button>
+              <input class="datepick__native" type="date" tabindex="-1" aria-hidden="true" min="2027-01-01" max="2028-12-31">
+            </div>
+            <small class="field__hint" id="b-date-hint">ميلادي، يوم/شهر/سنة — مثال: 17/03/2027</small>
           </div>
           <div class="field field--full">
             <p class="note s12"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v5M12 16v5M4.5 12h5M14.5 12h5M6.7 6.7l3 3M14.3 14.3l3 3M17.3 6.7l-3 3M9.7 14.3l-3 3"/></svg> ماذا يحدث بعد الإرسال: يصلك رقم طلب مرجعي فورًا، ثم يرد فريق الحجز على واتساب بالسعر النهائي والتوافر، ويُثبَّت الحجز بعد موافقتك على عرض السعر المكتوب.</p>
